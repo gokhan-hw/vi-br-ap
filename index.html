@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Benim Viski Barım · hepsiviski.com</title>
+  <meta name="description" content="Sahip olduğun viskileri seç, premium bir Instagram Story görseli oluştur ve indir." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <span class="wordmark">hepsiviski<span class="dim">.com</span></span>
+      <div class="lang-switch" id="lang-switch">
+        <button type="button" data-lang="tr">TR</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <main class="builder">
+
+      <section class="intro">
+        <h1 data-i18n-html="intro_title">Kendi viski<br />barını oluştur.</h1>
+        <p data-i18n="intro_sub">Sahip olduğun viskileri ekle; otomatik istatistiklerle premium bir Instagram Story görseli üret ve paylaş.</p>
+      </section>
+
+      <!-- Search / add -->
+      <section class="group">
+        <p class="group-label" data-i18n="add_group">Viski Ekle</p>
+        <div class="card">
+          <div class="search-row">
+            <div class="search-field">
+              <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+              </svg>
+              <input type="search" id="search-input" class="search-input" placeholder="Lagavulin, Macallan, Nikka…" autocomplete="off" />
+            </div>
+            <button type="button" id="manual-toggle" class="add-toggle" data-i18n-title="add_manual_title" title="Elle ekle" aria-label="Elle ekle">+</button>
+          </div>
+
+          <!-- Manual add form -->
+          <form id="manual-form" class="manual-form" hidden>
+            <div class="manual-grid">
+              <label><span data-i18n="m_name">İsim</span><input type="text" name="name" required data-i18n-ph="m_name_ph" placeholder="Viski adı" /></label>
+              <label><span data-i18n="m_country">Ülke</span><input type="text" name="country" data-i18n-ph="m_country_ph" placeholder="İskoçya" /></label>
+              <label><span data-i18n="m_region">Bölge</span><input type="text" name="region" placeholder="Islay" /></label>
+              <label><span data-i18n="m_style">Stil</span><input type="text" name="style" placeholder="Single Malt" /></label>
+            </div>
+            <div class="manual-actions">
+              <button type="submit" class="primary-btn small" data-i18n="m_add">Barıma ekle</button>
+              <button type="button" id="manual-cancel" class="link-btn" data-i18n="m_cancel">Vazgeç</button>
+            </div>
+          </form>
+
+          <div id="results" class="results"></div>
+        </div>
+      </section>
+
+      <!-- Selected bar -->
+      <section class="group">
+        <div class="group-head">
+          <p class="group-label"><span data-i18n="bar_group">Barım</span> <span id="selected-count" class="count">0</span></p>
+          <button type="button" id="clear-btn" class="link-btn danger" data-i18n="clear" hidden>Temizle</button>
+        </div>
+        <div class="card">
+          <div id="selected-list" class="selected-list"></div>
+          <p id="empty-bar" class="empty-bar" data-i18n="empty">Henüz viski eklemedin. Yukarıdan arayıp ekle.</p>
+        </div>
+      </section>
+
+      <!-- Live stats preview -->
+      <section class="group" id="stats-panel" hidden>
+        <p class="group-label" data-i18n="summary_group">Barımın Özeti</p>
+        <div class="card">
+          <div id="stats-grid" class="stats-grid"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="cta-bar">
+      <button type="button" id="generate-btn" class="primary-btn" data-i18n="generate" disabled>Story oluştur</button>
+    </div>
+  </div>
+
+  <!-- Story preview modal -->
+  <div class="modal" id="story-modal" hidden>
+    <div class="modal-bar">
+      <button type="button" id="modal-close" class="modal-btn" data-i18n="modal_back">Geri</button>
+      <div class="theme-switch" id="theme-switch">
+        <button type="button" data-theme="dark" data-i18n="theme_dark">Koyu</button>
+        <button type="button" data-theme="light" data-i18n="theme_light">Açık</button>
+      </div>
+      <button type="button" id="download-btn" class="modal-btn accent" data-i18n="modal_download">PNG indir</button>
+    </div>
+    <div class="stage-wrap">
+      <div class="stage-scaler" id="stage-scaler">
+        <!-- 1080x1920 export canvas injected by app.js -->
+        <div id="story-canvas" class="story-canvas"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
